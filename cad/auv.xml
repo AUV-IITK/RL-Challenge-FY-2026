@@ -1,0 +1,102 @@
+<mujoco model="atal_auv">
+  <compiler angle="radian" meshdir="." inertiafromgeom="false"/>
+
+  <option timestep="0.01" gravity="0 0 -9.81" integrator="Euler" density="1000" viscosity="0.001"/>
+
+  <statistic extent="1.0" center="0 0 -1.5"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <headlight diffuse="0.72 0.76 0.80" ambient="0.34 0.38 0.44" specular="0.45 0.45 0.45"/>
+    <rgba fog="0.04 0.11 0.18 1"/>
+    <map fogstart="4.0" fogend="16.0" znear="0.02" zfar="45.0"/>
+  </visual>
+
+  <asset>
+    <texture name="underwater_sky" type="skybox" builtin="gradient" rgb1="0.05 0.14 0.22" rgb2="0.02 0.05 0.09" width="512" height="512"/>
+    <texture name="tank_grid" type="2d" builtin="checker" rgb1="0.08 0.15 0.22" rgb2="0.095 0.175 0.25" width="512" height="512"/>
+    <material name="tank_floor_mat" texture="tank_grid" texrepeat="14 14" reflectance="0.08" shininess="0.2"/>
+    <material name="water_surface_mat" rgba="0.28 0.58 0.78 0.14" specular="0.7" shininess="0.85"/>
+
+    <!-- Exported directly from SolidCraft (mm -> m via scale=0.001) -->
+    <mesh name="central_hull" file="central_hull.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="auv_chassis" file="auv_chassis.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="trim_pods" file="trim_pods.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="camera_dome" file="camera_dome.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="thruster_ducts" file="thruster_ducts.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="thruster_hubs" file="thruster_hubs.stl" scale="0.001 0.001 0.001"/>
+
+    <material name="alu_hull_mat" rgba="0.70 0.74 0.78 1" specular="0.75" shininess="0.75"/>
+    <material name="frame_mat" rgba="0.14 0.16 0.20 1" specular="0.45" shininess="0.45"/>
+    <material name="trim_mat" rgba="0.85 0.45 0.14 1" specular="0.35" shininess="0.45"/>
+    <material name="dome_mat" rgba="0.10 0.18 0.26 0.75" specular="0.95" shininess="0.95"/>
+    <material name="duct_mat" rgba="0.09 0.11 0.14 1" specular="0.35" shininess="0.45"/>
+    <material name="hub_mat" rgba="0.18 0.42 0.68 1" specular="0.65" shininess="0.7"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3.5" dir="0 0 -1" diffuse="0.92 0.96 1.0" specular="0.45 0.45 0.45" directional="true"/>
+    <light pos="2.2 -2.0 1.8" dir="-0.5 0.5 -0.6" diffuse="0.40 0.50 0.62" directional="false"/>
+
+    <!-- Test tank floor & water surface -->
+    <geom name="tank_floor" type="plane" pos="0 0 -3.2" size="8 8 0.1" material="tank_floor_mat" contype="1" conaffinity="1"/>
+    <geom name="water_surface" type="box" pos="0 0 0.0" size="8 8 0.004" material="water_surface_mat" contype="0" conaffinity="0"/>
+
+    <!-- Vertical depth-line reference rail & target elevation brackets (z = -1.50 m) -->
+    <body name="depth_reference" pos="0 0 0" mocap="true">
+      <!-- Vertical depth guide line along Z behind AUV (y = 0.42) + subtle gauge ticks -->
+      <geom type="cylinder" pos="-0.48 0.42 -1.60" size="0.007 1.55" rgba="0.42 0.76 0.90 0.48" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-0.44 0.42 -0.50" size="0.04 0.005 0.005" rgba="0.50 0.62 0.74 0.45" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-0.44 0.42 -1.00" size="0.04 0.005 0.005" rgba="0.50 0.62 0.74 0.45" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-0.42 0.42 -1.50" size="0.07 0.007 0.007" rgba="0.42 0.82 0.96 0.85" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-0.44 0.42 -2.00" size="0.04 0.005 0.005" rgba="0.50 0.62 0.74 0.45" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-0.44 0.42 -2.50" size="0.04 0.005 0.005" rgba="0.50 0.62 0.74 0.45" contype="0" conaffinity="0"/>
+
+      <!-- Thin muted target-depth bracket rails at z = -1.50 m -->
+      <geom type="box" pos=" 0.36  0.00 -1.50" size="0.005 0.14 0.004" rgba="0.45 0.78 0.92 0.45" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-0.36  0.00 -1.50" size="0.005 0.14 0.004" rgba="0.45 0.78 0.92 0.45" contype="0" conaffinity="0"/>
+      <geom type="box" pos=" 0.00  0.36 -1.50" size="0.14 0.005 0.004" rgba="0.45 0.78 0.92 0.45" contype="0" conaffinity="0"/>
+      <geom type="box" pos=" 0.00 -0.36 -1.50" size="0.14 0.005 0.004" rgba="0.45 0.78 0.92 0.45" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- ATAL-Class AUV constrained in X and Y: variable depth (Z) + roll & pitch rotation -->
+    <body name="auv" pos="0 0 -1.5">
+      <joint name="depth_z" type="slide" pos="0 0 0" axis="0 0 1" limited="true" range="-1.55 1.35"/>
+      <joint name="roll_x"  type="hinge" pos="0 0 0" axis="1 0 0"/>
+      <joint name="pitch_y" type="hinge" pos="0 0 0" axis="0 1 0"/>
+      <inertial pos="0 0 -0.02" mass="11.5" diaginertia="0.24 0.28 0.36"/>
+
+      <geom name="hull_collision" type="box" pos="0 0 0.0" size="0.24 0.22 0.13" rgba="0 0 0 0" contype="1" conaffinity="1"/>
+
+      <geom name="hull_geom" type="mesh" mesh="central_hull" material="alu_hull_mat" contype="0" conaffinity="0"/>
+      <geom name="chassis_geom" type="mesh" mesh="auv_chassis" material="frame_mat" contype="0" conaffinity="0"/>
+      <geom name="trim_geom" type="mesh" mesh="trim_pods" material="trim_mat" contype="0" conaffinity="0"/>
+      <geom name="dome_geom" type="mesh" mesh="camera_dome" material="dome_mat" contype="0" conaffinity="0"/>
+      <geom name="ducts_geom" type="mesh" mesh="thruster_ducts" material="duct_mat" contype="0" conaffinity="0"/>
+      <geom name="hubs_geom" type="mesh" mesh="thruster_hubs" material="hub_mat" contype="0" conaffinity="0"/>
+
+      <!-- 8 Thrusters matching config/thruster_layout.yaml (4 vertical M2,M3,M6,M7 control Z, Roll, Pitch) -->
+      <site name="thruster_1" pos=" 0.20 -0.20 0" zaxis=" 0.707107  0.707107 0" size="0.012"/>
+      <site name="thruster_2" pos=" 0.15 -0.15 0" zaxis=" 0         0        1" size="0.012"/>
+      <site name="thruster_3" pos="-0.15 -0.15 0" zaxis=" 0         0        1" size="0.012"/>
+      <site name="thruster_4" pos="-0.20 -0.20 0" zaxis=" 0.707107 -0.707107 0" size="0.012"/>
+      <site name="thruster_5" pos="-0.20  0.20 0" zaxis=" 0.707107  0.707107 0" size="0.012"/>
+      <site name="thruster_6" pos="-0.15  0.15 0" zaxis=" 0         0        1" size="0.012"/>
+      <site name="thruster_7" pos=" 0.15  0.15 0" zaxis=" 0         0        1" size="0.012"/>
+      <site name="thruster_8" pos=" 0.20  0.20 0" zaxis=" 0.707107 -0.707107 0" size="0.012"/>
+
+      <site name="cb_site" pos="0 0 0.045" size="0.01"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="m1" site="thruster_1" gear="0 0 1 0 0 0" ctrllimited="true" ctrlrange="-18 18"/>
+    <general name="m2" site="thruster_2" gear="0 0 1 0 0 0" ctrllimited="true" ctrlrange="-18 18"/>
+    <general name="m3" site="thruster_3" gear="0 0 1 0 0 0" ctrllimited="true" ctrlrange="-18 18"/>
+    <general name="m4" site="thruster_4" gear="0 0 1 0 0 0" ctrllimited="true" ctrlrange="-18 18"/>
+    <general name="m5" site="thruster_5" gear="0 0 1 0 0 0" ctrllimited="true" ctrlrange="-18 18"/>
+    <general name="m6" site="thruster_6" gear="0 0 1 0 0 0" ctrllimited="true" ctrlrange="-18 18"/>
+    <general name="m7" site="thruster_7" gear="0 0 1 0 0 0" ctrllimited="true" ctrlrange="-18 18"/>
+    <general name="m8" site="thruster_8" gear="0 0 1 0 0 0" ctrllimited="true" ctrlrange="-18 18"/>
+  </actuator>
+</mujoco>

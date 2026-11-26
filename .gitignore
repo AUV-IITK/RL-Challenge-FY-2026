@@ -1,0 +1,12 @@
+# Python & virtual environments
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime / simulator logs
+MUJOCO_LOG.TXT
+*.log
+.DS_Store
+

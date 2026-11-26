@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!-- URDF referencing the SolidCraft-exported ATAL STL meshes (mm -> m via scale="0.001") -->
+<robot name="atal_auv">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 -0.02" rpy="0 0 0"/>
+      <mass value="11.5"/>
+      <inertia ixx="0.24" ixy="0.0" ixz="0.0" iyy="0.28" iyz="0.0" izz="0.36"/>
+    </inertial>
+
+    <visual name="central_hull">
+      <geometry><mesh filename="central_hull.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="aluminum"><color rgba="0.70 0.74 0.78 1.0"/></material>
+    </visual>
+    <visual name="chassis">
+      <geometry><mesh filename="auv_chassis.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="dark_aluminum"><color rgba="0.14 0.16 0.20 1.0"/></material>
+    </visual>
+    <visual name="trim_pods">
+      <geometry><mesh filename="trim_pods.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="rescue_orange"><color rgba="0.85 0.45 0.14 1.0"/></material>
+    </visual>
+    <visual name="camera_dome">
+      <geometry><mesh filename="camera_dome.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="optical_dome"><color rgba="0.10 0.18 0.26 0.75"/></material>
+    </visual>
+    <visual name="thruster_ducts">
+      <geometry><mesh filename="thruster_ducts.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="carbon"><color rgba="0.09 0.11 0.14 1.0"/></material>
+    </visual>
+    <visual name="thruster_hubs">
+      <geometry><mesh filename="thruster_hubs.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="t200_blue"><color rgba="0.18 0.42 0.68 1.0"/></material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.48 0.44 0.26"/></geometry>
+    </collision>
+  </link>
+</robot>

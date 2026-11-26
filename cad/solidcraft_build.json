@@ -1,0 +1,1465 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "frame_len",
+      "expression": "450 mm",
+      "comment": "AUV chassis length"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "frame_width",
+      "expression": "430 mm",
+      "comment": "AUV chassis width"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "hull_radius",
+      "expression": "76 mm",
+      "comment": "Central aluminum hull radius"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "hull_len",
+      "expression": "290 mm",
+      "comment": "Central aluminum hull length"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "duct_outer_r",
+      "expression": "43 mm",
+      "comment": "T200 shroud outer radius"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "duct_inner_r",
+      "expression": "34 mm",
+      "comment": "T200 shroud bore radius"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -145.0,
+        0.0,
+        12.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 76.0,
+      "height": 290.0,
+      "name": "MainAluminumHull",
+      "body_name": "central_hull",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -147.0,
+        0.0,
+        12.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 84.0,
+      "height": 18.0,
+      "name": "EndFlange_B",
+      "operation": "join",
+      "targets": [
+        "central_hull"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -65.0,
+        0.0,
+        12.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 80.0,
+      "height": 10.0,
+      "name": "ClampRing_B",
+      "operation": "join",
+      "targets": [
+        "central_hull"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        129.0,
+        0.0,
+        12.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 84.0,
+      "height": 18.0,
+      "name": "EndFlange_F",
+      "operation": "join",
+      "targets": [
+        "central_hull"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        55.0,
+        0.0,
+        12.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 80.0,
+      "height": 10.0,
+      "name": "ClampRing_F",
+      "operation": "join",
+      "targets": [
+        "central_hull"
+      ]
+    }
+  },
+  {
+    "command": "solid.sphere",
+    "params": {
+      "name": "FrontViewportDome",
+      "body_name": "camera_dome",
+      "center": [
+        146,
+        0,
+        12
+      ],
+      "radius": 62,
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "name": "MidFramePlate",
+      "body_name": "auv_chassis",
+      "center": [
+        0,
+        0,
+        -24
+      ],
+      "length": 440,
+      "width": 410,
+      "height": 12,
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "name": "HullBayCutout",
+      "center": [
+        0,
+        0,
+        -24
+      ],
+      "length": 240,
+      "width": 164,
+      "height": 20,
+      "operation": "cut",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        -212,
+        -198,
+        -24
+      ],
+      "length": 58,
+      "width": 58,
+      "height": 20,
+      "operation": "cut",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        -212,
+        198,
+        -24
+      ],
+      "length": 58,
+      "width": 58,
+      "height": 20,
+      "operation": "cut",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        212,
+        -198,
+        -24
+      ],
+      "length": 58,
+      "width": 58,
+      "height": 20,
+      "operation": "cut",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        212,
+        198,
+        -24
+      ],
+      "length": 58,
+      "width": 58,
+      "height": 20,
+      "operation": "cut",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        160,
+        160,
+        -67
+      ],
+      "length": 18,
+      "width": 18,
+      "height": 90,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        160,
+        -160,
+        -67
+      ],
+      "length": 18,
+      "width": 18,
+      "height": 90,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        -160,
+        160,
+        -67
+      ],
+      "length": 18,
+      "width": 18,
+      "height": 90,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        -160,
+        -160,
+        -67
+      ],
+      "length": 18,
+      "width": 18,
+      "height": 90,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        0,
+        160,
+        -112
+      ],
+      "length": 440,
+      "width": 20,
+      "height": 16,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        0,
+        -160,
+        -112
+      ],
+      "length": 440,
+      "width": 20,
+      "height": 16,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        145,
+        148,
+        38
+      ],
+      "length": 18,
+      "width": 18,
+      "height": 116,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        145,
+        -148,
+        38
+      ],
+      "length": 18,
+      "width": 18,
+      "height": 116,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        -145,
+        148,
+        38
+      ],
+      "length": 18,
+      "width": 18,
+      "height": 116,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        -145,
+        -148,
+        38
+      ],
+      "length": 18,
+      "width": 18,
+      "height": 116,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        0,
+        148,
+        96
+      ],
+      "length": 410,
+      "width": 18,
+      "height": 16,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        0,
+        -148,
+        96
+      ],
+      "length": 410,
+      "width": 18,
+      "height": 16,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        190,
+        0,
+        96
+      ],
+      "length": 18,
+      "width": 314,
+      "height": 16,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        -190,
+        0,
+        96
+      ],
+      "length": 18,
+      "width": 314,
+      "height": 16,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        0,
+        75,
+        116
+      ],
+      "length": 210,
+      "width": 12,
+      "height": 12,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        0,
+        -75,
+        116
+      ],
+      "length": 210,
+      "width": 12,
+      "height": 12,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        98,
+        75,
+        104
+      ],
+      "length": 14,
+      "width": 14,
+      "height": 24,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        -98,
+        75,
+        104
+      ],
+      "length": 14,
+      "width": 14,
+      "height": 24,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        98,
+        -75,
+        104
+      ],
+      "length": 14,
+      "width": 14,
+      "height": 24,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        -98,
+        -75,
+        104
+      ],
+      "length": 14,
+      "width": 14,
+      "height": 24,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        124,
+        0,
+        28
+      ],
+      "length": 14,
+      "width": 296,
+      "height": 100,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        -124,
+        0,
+        28
+      ],
+      "length": 14,
+      "width": 296,
+      "height": 100,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        0,
+        0,
+        -108
+      ],
+      "length": 100,
+      "width": 336,
+      "height": 12,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -155.0,
+        0.0,
+        12.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 78.0,
+      "height": 310.0,
+      "name": "HullBulkheadBore",
+      "operation": "cut",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        0.0,
+        0.0,
+        -132.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 44.0,
+      "height": 24.0,
+      "name": "DVLPuck",
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        152.0,
+        0.0,
+        -85.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 22.0,
+      "height": 34.0,
+      "name": "DownCamPod",
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "center": [
+        152,
+        0,
+        -42
+      ],
+      "length": 44,
+      "width": 54,
+      "height": 34,
+      "operation": "join",
+      "targets": [
+        "auv_chassis"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -160.0,
+        -135.0,
+        76.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 34.0,
+      "height": 320.0,
+      "name": "TrimPod_R",
+      "body_name": "trim_pods",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -160.0,
+        135.0,
+        76.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 34.0,
+      "height": 320.0,
+      "name": "TrimPod_L",
+      "body_name": "trim_pod_l",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "name": "CombineTrimPods",
+      "target": "trim_pods",
+      "tools": [
+        "trim_pod_l"
+      ],
+      "operation": "join",
+      "touching": "separate"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        179.4939,
+        -220.5061,
+        0.0
+      ],
+      "axis": [
+        0.707107,
+        0.707107,
+        0.0
+      ],
+      "radius": 43.0,
+      "height": 58.0,
+      "name": "M1_H_FR_Shroud",
+      "body_name": "thruster_ducts",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        176.6655,
+        -223.3345,
+        0.0
+      ],
+      "axis": [
+        0.707107,
+        0.707107,
+        0.0
+      ],
+      "radius": 34.0,
+      "height": 66.0,
+      "name": "M1_H_FR_Bore",
+      "operation": "cut",
+      "targets": [
+        "thruster_ducts"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        183.0294,
+        -216.9706,
+        0.0
+      ],
+      "axis": [
+        0.707107,
+        0.707107,
+        0.0
+      ],
+      "radius": 14.0,
+      "height": 48.0,
+      "name": "M1_H_FR_Hub",
+      "body_name": "thruster_hubs",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        150.0,
+        -150.0,
+        -29.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 43.0,
+      "height": 58.0,
+      "name": "M2_V_FR_Shroud",
+      "body_name": "duct_2",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        150.0,
+        -150.0,
+        -33.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 34.0,
+      "height": 66.0,
+      "name": "M2_V_FR_Bore",
+      "operation": "cut",
+      "targets": [
+        "duct_2"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        150.0,
+        -150.0,
+        -24.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 14.0,
+      "height": 48.0,
+      "name": "M2_V_FR_Hub",
+      "body_name": "hub_2",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -150.0,
+        -150.0,
+        -29.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 43.0,
+      "height": 58.0,
+      "name": "M3_V_BR_Shroud",
+      "body_name": "duct_3",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -150.0,
+        -150.0,
+        -33.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 34.0,
+      "height": 66.0,
+      "name": "M3_V_BR_Bore",
+      "operation": "cut",
+      "targets": [
+        "duct_3"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -150.0,
+        -150.0,
+        -24.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 14.0,
+      "height": 48.0,
+      "name": "M3_V_BR_Hub",
+      "body_name": "hub_3",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -220.5061,
+        -179.4939,
+        0.0
+      ],
+      "axis": [
+        0.707107,
+        -0.707107,
+        0.0
+      ],
+      "radius": 43.0,
+      "height": 58.0,
+      "name": "M4_H_BR_Shroud",
+      "body_name": "duct_4",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -223.3345,
+        -176.6655,
+        0.0
+      ],
+      "axis": [
+        0.707107,
+        -0.707107,
+        0.0
+      ],
+      "radius": 34.0,
+      "height": 66.0,
+      "name": "M4_H_BR_Bore",
+      "operation": "cut",
+      "targets": [
+        "duct_4"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -216.9706,
+        -183.0294,
+        0.0
+      ],
+      "axis": [
+        0.707107,
+        -0.707107,
+        0.0
+      ],
+      "radius": 14.0,
+      "height": 48.0,
+      "name": "M4_H_BR_Hub",
+      "body_name": "hub_4",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -220.5061,
+        179.4939,
+        0.0
+      ],
+      "axis": [
+        0.707107,
+        0.707107,
+        0.0
+      ],
+      "radius": 43.0,
+      "height": 58.0,
+      "name": "M5_H_BL_Shroud",
+      "body_name": "duct_5",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -223.3345,
+        176.6655,
+        0.0
+      ],
+      "axis": [
+        0.707107,
+        0.707107,
+        0.0
+      ],
+      "radius": 34.0,
+      "height": 66.0,
+      "name": "M5_H_BL_Bore",
+      "operation": "cut",
+      "targets": [
+        "duct_5"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -216.9706,
+        183.0294,
+        0.0
+      ],
+      "axis": [
+        0.707107,
+        0.707107,
+        0.0
+      ],
+      "radius": 14.0,
+      "height": 48.0,
+      "name": "M5_H_BL_Hub",
+      "body_name": "hub_5",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -150.0,
+        150.0,
+        -29.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 43.0,
+      "height": 58.0,
+      "name": "M6_V_BL_Shroud",
+      "body_name": "duct_6",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -150.0,
+        150.0,
+        -33.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 34.0,
+      "height": 66.0,
+      "name": "M6_V_BL_Bore",
+      "operation": "cut",
+      "targets": [
+        "duct_6"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        -150.0,
+        150.0,
+        -24.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 14.0,
+      "height": 48.0,
+      "name": "M6_V_BL_Hub",
+      "body_name": "hub_6",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        150.0,
+        150.0,
+        -29.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 43.0,
+      "height": 58.0,
+      "name": "M7_V_FL_Shroud",
+      "body_name": "duct_7",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        150.0,
+        150.0,
+        -33.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 34.0,
+      "height": 66.0,
+      "name": "M7_V_FL_Bore",
+      "operation": "cut",
+      "targets": [
+        "duct_7"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        150.0,
+        150.0,
+        -24.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 14.0,
+      "height": 48.0,
+      "name": "M7_V_FL_Hub",
+      "body_name": "hub_7",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        179.4939,
+        220.5061,
+        0.0
+      ],
+      "axis": [
+        0.707107,
+        -0.707107,
+        0.0
+      ],
+      "radius": 43.0,
+      "height": 58.0,
+      "name": "M8_H_FL_Shroud",
+      "body_name": "duct_8",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        176.6655,
+        223.3345,
+        0.0
+      ],
+      "axis": [
+        0.707107,
+        -0.707107,
+        0.0
+      ],
+      "radius": 34.0,
+      "height": 66.0,
+      "name": "M8_H_FL_Bore",
+      "operation": "cut",
+      "targets": [
+        "duct_8"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "base": [
+        183.0294,
+        216.9706,
+        0.0
+      ],
+      "axis": [
+        0.707107,
+        -0.707107,
+        0.0
+      ],
+      "radius": 14.0,
+      "height": 48.0,
+      "name": "M8_H_FL_Hub",
+      "body_name": "hub_8",
+      "operation": "new"
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "name": "CombineDucts",
+      "target": "thruster_ducts",
+      "tools": [
+        "duct_2",
+        "duct_3",
+        "duct_4",
+        "duct_5",
+        "duct_6",
+        "duct_7",
+        "duct_8"
+      ],
+      "operation": "join",
+      "touching": "separate"
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "name": "CombineHubs",
+      "target": "thruster_hubs",
+      "tools": [
+        "hub_2",
+        "hub_3",
+        "hub_4",
+        "hub_5",
+        "hub_6",
+        "hub_7",
+        "hub_8"
+      ],
+      "operation": "join",
+      "touching": "separate"
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "central_hull"
+      ],
+      "color": "#adb6c2",
+      "opacity": 1.0
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "auv_chassis"
+      ],
+      "color": "#20252d",
+      "opacity": 1.0
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "trim_pods"
+      ],
+      "color": "#d97724",
+      "opacity": 1.0
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "camera_dome"
+      ],
+      "color": "#182c40",
+      "opacity": 0.72
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "thruster_ducts"
+      ],
+      "color": "#14181f",
+      "opacity": 1.0
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "thruster_hubs"
+      ],
+      "color": "#2b6cb0",
+      "opacity": 1.0
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "/home/atharv/ATAL_Controller/rl_challenge/cad/atal_auv.step",
+      "format": "step"
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "/home/atharv/ATAL_Controller/rl_challenge/cad/central_hull.stl",
+      "format": "stl",
+      "bodies": [
+        "central_hull"
+      ],
+      "quality": "standard"
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "/home/atharv/ATAL_Controller/rl_challenge/cad/auv_chassis.stl",
+      "format": "stl",
+      "bodies": [
+        "auv_chassis"
+      ],
+      "quality": "standard"
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "/home/atharv/ATAL_Controller/rl_challenge/cad/trim_pods.stl",
+      "format": "stl",
+      "bodies": [
+        "trim_pods"
+      ],
+      "quality": "standard"
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "/home/atharv/ATAL_Controller/rl_challenge/cad/camera_dome.stl",
+      "format": "stl",
+      "bodies": [
+        "camera_dome"
+      ],
+      "quality": "standard"
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "/home/atharv/ATAL_Controller/rl_challenge/cad/thruster_ducts.stl",
+      "format": "stl",
+      "bodies": [
+        "thruster_ducts"
+      ],
+      "quality": "standard"
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "/home/atharv/ATAL_Controller/rl_challenge/cad/thruster_hubs.stl",
+      "format": "stl",
+      "bodies": [
+        "thruster_hubs"
+      ],
+      "quality": "standard"
+    }
+  }
+]
